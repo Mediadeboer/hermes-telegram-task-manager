@@ -1,8 +1,21 @@
 # Hermes Telegram Task Manager
 
+**Manage one personal task list from a Telegram Mini App on your phone and from a JSON command-line interface on your server. Both use the same self-hosted SQLite database.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![PHP 8.3+](https://img.shields.io/badge/php-8.3%2B-777bb4)](https://www.php.net/)
+
 A personal task list for one Telegram account and a trusted local agent. Change a deadline on your phone. Let your agent read the same list from the command line. Neither interface calls an AI model. Conversations with an agent can still use tokens.
 
 This is an independent companion, not an official Hermes plugin. It does not patch Hermes or dispatch tasks to its Kanban board.
+
+## Why
+
+- **One list, two interfaces.** Tasks saved in the Telegram Mini App are visible to the CLI, and CLI edits appear in Telegram after **Refresh**.
+- **Self-hosted.** PHP 8.3 or later with PDO SQLite and Sodium, served over HTTPS. Task data stays in a local SQLite file.
+- **Checked Telegram access.** The API verifies Telegram's third-party signature and checks the bot, the owner, and the launch time on each request.
+- **Safe concurrent edits.** Each task has a version. A save based on an outdated version is rejected as a conflict instead of overwriting newer changes.
+- **Simple task fields.** Title, project, due date, high priority, and a status of open, waiting, done, or archive.
 
 ## Install
 
@@ -23,6 +36,12 @@ Expect PASS lines and an empty array on the first installation. The tests use a 
 3. Set the bot menu button in @BotFather with `/setmenubutton`. Use the HTTPS URL of the public directory, including its trailing slash. This replaces any previous menu shortcut. Use a separate bot if you need both.
 4. Open the menu in Telegram. Select **New task**. Save a task. Run the list command above to confirm that the CLI sees it.
 5. Edit a task from the CLI. Select **Refresh** in Telegram to see the change. Use the status filter to find completed or archived tasks.
+
+## Usage
+
+**In Telegram:** open the bot menu button. The list shows open and waiting tasks by default; use the status filter to show one status. Select **+ New task** to add a task with a title, project, due date, status, and high priority. Select a task to edit it, then **Save**. Select **Refresh** to load changes made through the CLI.
+
+**From the command line or an agent:** send one JSON object to the task CLI on standard input, as described below.
 
 ## Agent interface
 
