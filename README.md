@@ -2,12 +2,17 @@
 
 **Manage one personal task list from a Telegram Mini App on your phone and from a JSON command-line interface on your server. Both use the same self-hosted SQLite database.**
 
+[![CI](https://github.com/Mediadeboer/hermes-telegram-task-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Mediadeboer/hermes-telegram-task-manager/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![PHP 8.3+](https://img.shields.io/badge/php-8.3%2B-777bb4)](https://www.php.net/)
 
 A personal task list for one Telegram account and a trusted local agent. Change a deadline on your phone. Let your agent read the same list from the command line. Neither interface calls an AI model. Conversations with an agent can still use tokens.
 
 This is an independent companion, not an official Hermes plugin. It does not patch Hermes or dispatch tasks to its Kanban board.
+
+![CLI and verification demo using demo data](docs/demo.png)
+
+*Example output from the verification suite and JSON SQLite CLI using demo tasks.*
 
 ## Why
 
@@ -70,3 +75,12 @@ The page shell is public. Task data is private. SQLite stores it unencrypted on 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Support and Related Projects
+
+If this project is useful to you, consider giving it a star on GitHub — it helps others discover self-hosted tools for Hermes Agent.
+
+Other open-source projects from [Mediadeboer](https://github.com/Mediadeboer):
+
+- [whatsapp-readonly-bridge](https://github.com/Mediadeboer/whatsapp-readonly-bridge) — Self-hosted inbound WhatsApp Cloud API bridge with signed webhooks and durable JSONL storage.
+- [hermes-antigravity-free-agents](https://github.com/Mediadeboer/hermes-antigravity-free-agents) — Second opinions for Hermes Agent via Google Antigravity (AGY CLI) with native login and quota checks.
